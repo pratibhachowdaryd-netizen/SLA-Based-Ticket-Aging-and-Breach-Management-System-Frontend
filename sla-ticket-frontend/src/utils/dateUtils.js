@@ -1,0 +1,3 @@
+export function formatDate(value) { if (!value) return '—'; const d = new Date(value); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(); }
+export function elapsedLabel(start, end = new Date()) { if (!start) return '—'; const ms = Math.max(0, new Date(end) - new Date(start)); const total = Math.floor(ms / 60000); const days = Math.floor(total / 1440); const hours = Math.floor((total % 1440) / 60); const mins = total % 60; return `${days ? `${days}d ` : ''}${hours}h ${mins}m`; }
+export function remainingLabel(due) { if (!due) return 'Not configured'; const ms = new Date(due) - Date.now(); if (ms <= 0) return 'Time exceeded'; const mins = Math.floor(ms / 60000); return `${Math.floor(mins / 1440)}d ${Math.floor((mins % 1440) / 60)}h ${mins % 60}m left`; }

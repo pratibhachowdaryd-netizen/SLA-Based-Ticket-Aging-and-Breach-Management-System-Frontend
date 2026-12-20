@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import StatusBadge from './StatusBadge'; import PriorityBadge from './PriorityBadge'; import { formatDate } from '../utils/dateUtils';
+export default function TicketCard({ ticket }) { return <Link className="ticket-card" to={`/tickets/${ticket.id}`}><div className="ticket-card-top"><strong>#{ticket.id} · {ticket.title}</strong>{ticket.breached && <span className="breach-label">SLA BREACHED</span>}</div><p>{ticket.description}</p><div className="ticket-meta"><PriorityBadge priority={ticket.priority}/><StatusBadge status={ticket.status}/><small>Created {formatDate(ticket.createdAt)}</small></div></Link>; }

@@ -1,0 +1,2 @@
+import { Bell, Menu } from 'lucide-react'; import useAuth from '../hooks/useAuth';
+export default function Navbar({ onMenu }) { const { user } = useAuth(); return <header className="topbar"><button className="icon-btn mobile-menu" onClick={onMenu}><Menu size={20}/></button><div className="brand-small">SLA Desk</div><div className="topbar-right"><Bell size={19}/><span className="user-chip">{user?.name || user?.email} · {user?.role}</span></div></header>; }

@@ -1,0 +1,1 @@
+export default function StatusBadge({ status }) { const value = (status || 'OPEN').toLowerCase().replace('_', ' '); return <span className={`badge status-${value.replace(' ', '-')}`}>{value}</span>; }

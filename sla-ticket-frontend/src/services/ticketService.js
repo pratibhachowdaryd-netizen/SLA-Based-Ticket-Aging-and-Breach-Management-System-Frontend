@@ -1,0 +1,11 @@
+import api from './api';
+const demo = import.meta.env.VITE_USE_DEMO_DATA === 'true';
+let demoTickets = [
+ { id: 1001, title: 'Unable to access student portal', description: 'Login page shows an unexpected error.', priority: 'HIGH', status: 'OPEN', requesterName: 'Priya', createdAt: new Date(Date.now()-1000*60*60*30).toISOString(), responseDueAt: new Date(Date.now()-1000*60*60).toISOString(), resolutionDueAt: new Date(Date.now()+1000*60*60*6).toISOString(), breached: true, assignedAgent: 'Agent' },
+ { id: 1002, title: 'Email notification not received', description: 'Password reset email is delayed.', priority: 'MEDIUM', status: 'IN_PROGRESS', requesterName: 'Rahul', createdAt: new Date(Date.now()-1000*60*60*5).toISOString(), responseDueAt: new Date(Date.now()+1000*60*60*2).toISOString(), resolutionDueAt: new Date(Date.now()+1000*60*60*18).toISOString(), breached: false, assignedAgent: 'Agent' },
+ { id: 1003, title: 'Update contact information', description: 'Need to update registered mobile number.', priority: 'LOW', status: 'RESOLVED', requesterName: 'Anu', createdAt: new Date(Date.now()-1000*60*60*48).toISOString(), responseDueAt: new Date(Date.now()-1000*60*60*40).toISOString(), resolutionDueAt: new Date(Date.now()-1000*60*60*12).toISOString(), breached: false, assignedAgent: 'Agent' }
+];
+export async function getTickets() { if (demo) return demoTickets; const { data } = await api.get('/tickets'); return data; }
+export async function getTicket(id) { if (demo) return demoTickets.find(t => String(t.id) === String(id)); const { data } = await api.get(`/tickets/${id}`); return data; }
+export async function createTicket(payload) { if (demo) { const t = { ...payload, id: Date.now(), status: 'OPEN', createdAt: new Date().toISOString(), breached: false, requesterName: 'You' }; demoTickets = [t, ...demoTickets]; return t; } const { data } = await api.post('/tickets', payload); return data; }
+export async function updateTicket(id, payload) { if (demo) { demoTickets = demoTickets.map(t => String(t.id) === String(id) ? { ...t, ...payload, breached: Boolean(t.breached || payload.breached) } : t); return demoTickets.find(t => String(t.id) === String(id)); } const { data } = await api.patch(`/tickets/${id}`, payload); return data; }
