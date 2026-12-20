@@ -333,3 +333,4 @@ function AgentsPage({ agents, refresh }) {
     </>
   )
 }
+export default App;
